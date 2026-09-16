@@ -2,11 +2,13 @@ import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { adminApi } from '../api/admin'
 import LabelingPanel from '../components/LabelingPanel'
+import HealthPanel from '../components/HealthPanel'
 import '../styles/admin.css'
 
 const NAV_ITEMS = [
   { key: 'suggestions', label: '건의함', icon: '💬', available: true },
   { key: 'labeling', label: '중요도 라벨링', icon: '🏷️', available: true },
+  { key: 'health', label: '헬스체크', icon: '🩺', available: true },
   { key: 'members', label: '회원 관리', icon: '👥', available: false },
   { key: 'content', label: '콘텐츠 관리', icon: '📰', available: false },
   { key: 'settings', label: '설정', icon: '⚙️', available: false },
@@ -240,6 +242,7 @@ export default function AdminPage() {
           {!activeItem?.available && <ComingSoonPanel label={activeItem?.label ?? ''} />}
           {activeNav === 'suggestions' && <SuggestionsPanel />}
           {activeNav === 'labeling' && <LabelingPanel />}
+          {activeNav === 'health' && <HealthPanel />}
         </main>
       </div>
     </div>

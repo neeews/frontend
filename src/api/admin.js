@@ -25,4 +25,9 @@ export const adminApi = {
       body: JSON.stringify({ label, round }),
     }),
   getLabelingStats: () => request('/admin/labeling/stats'),
+
+  // ── 헬스체크 ──
+  // RSS 수집 → 중요도 판정 → AI 요약, 뉴스 파이프라인 3단계 상태를 서버가 DB 흔적으로 판정해 내려준다.
+  // (muni·Ollama를 직접 찌르지 않는다 — 헬스체크 자체가 부하가 되는 걸 피하기 위해서다.)
+  getHealth: () => request('/admin/health'),
 }
