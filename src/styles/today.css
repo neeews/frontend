@@ -12,47 +12,24 @@
 .today-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 1.1em; /* 문단 사이 간격 */
 }
 
-.today-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 18px 20px;
-  border: 1px solid #e2e8f0;
-  border-left: 3px solid #cbd5e1;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
-}
-
-.today-card:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  border-left-color: #243044;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-}
-
-.today-card-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.today-title {
-  font-size: 16.5px;
-  font-weight: 800;
-  color: #0f172a;
-  line-height: 1.4;
-}
-
-.today-summary {
+.today-line {
+  margin: 0;
   font-size: 15px;
   color: #475569;
-  line-height: 1.7;
+  line-height: 1.75; /* 이어 읽는 글이라 행간을 넉넉히 */
   white-space: pre-line;
+  cursor: pointer;
+}
+
+.today-line:hover {
+  text-decoration: underline; /* 누를 수 있다는 표시 */
+}
+
+.today-line.is-read {
+  color: #94a3b8;
 }
 
 .today-empty {

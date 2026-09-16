@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { articlesApi } from '../api/articles'
 import { useReadArticles } from '../hooks/useReadArticles'
-import { timeAgo, formatToday } from '../utils/time'
-import { CATEGORY_COLOR } from '../constants/categories'
+import { formatToday } from '../utils/time'
 import '../styles/today.css'
 
 export default function TodaySummaryPanel({ open, onToggle }) {
@@ -72,23 +71,13 @@ export default function TodaySummaryPanel({ open, onToggle }) {
               {summaries?.length > 0 && (
                 <div className="today-list">
                   {summaries.map(a => (
-                    <article
+                    <p
                       key={a.id}
-                      className="today-card"
+                      className={`today-line${isRead(a.id) ? ' is-read' : ''}`}
                       onClick={() => { onToggle(); navigate(`/articles/${a.id}`) }}
                     >
-                      <div className="today-card-head">
-                        {a.category && (
-                          <span className="cat-badge small" style={{ background: CATEGORY_COLOR[a.category] }}>
-                            {a.category}
-                          </span>
-                        )}
-                        <span className="article-time">{timeAgo(a.publishedAt)}</span>
-                        {a.source && <span className="article-source">{a.source}</span>}
-                      </div>
-                      <h3 className={`today-title${isRead(a.id) ? ' title-read' : ''}`}>{a.title}</h3>
-                      <p className="today-summary">{a.summary || '요약이 없습니다.'}</p>
-                    </article>
+                      {a.summary}
+                    </p>
                   ))}
                 </div>
               )}
