@@ -30,4 +30,8 @@ export const adminApi = {
   // RSS 수집 → 중요도 판정 → AI 요약, 뉴스 파이프라인 3단계 상태를 서버가 DB 흔적으로 판정해 내려준다.
   // (muni·Ollama를 직접 찌르지 않는다 — 헬스체크 자체가 부하가 되는 걸 피하기 위해서다.)
   getHealth: () => request('/admin/health'),
+
+  // ── 방문자 통계 ──
+  // 집계 자체(하루 1회 판단)는 프론트(VisitTracker)가 하고, 여기서는 쌓인 숫자만 조회한다.
+  getVisitStats: () => request('/admin/visits/stats'),
 }

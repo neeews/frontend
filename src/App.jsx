@@ -13,11 +13,13 @@ import AdminPage from './pages/AdminPage'
 import PrivateRoute from './components/PrivateRoute'
 import AdminRoute from './components/AdminRoute'
 import ScrollToTop from './components/ScrollToTop'
+import VisitTracker from './components/VisitTracker'
 
 function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <VisitTracker />
       <Routes>
         <Route path="/" element={<MainPage />} />
         <Route path="/login" element={<LoginPage />} />
