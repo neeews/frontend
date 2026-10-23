@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams, useNavigate, Link } from 'react-router-dom'
-import { articlesApi } from '../api/articles'
+import { articlesApi, SEARCH_PAGE_SIZE } from '../api/articles'
 import { useReadArticles } from '../hooks/useReadArticles'
 import { timeAgo } from '../utils/time'
 import CategoryNav from '../components/CategoryNav'
@@ -55,6 +55,10 @@ export default function SearchPage() {
   const [articles, setArticles] = useState([])
   const [total, setTotal] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
+  const [page, setPage] = useState(1)
+  const [loadingMore, setLoadingMore] = useState(false)
+  // 검색 조건이 바뀔 때마다 1씩 올라간다. 더 보기 응답이 늦게 와서 새 검색 결과 뒤에 붙는 걸 막는다.
+  const searchGenRef = useRef(0)
   const [recentSearches, setRecentSearches] = useState(loadRecent)
   const [showRecent, setShowRecent] = useState(false)
 
@@ -75,16 +79,18 @@ export default function SearchPage() {
   const isSearchActive = Boolean(q.trim()) || selectedCategories.length > 0 || selectedSources.length > 0
 
   useEffect(() => {
+    searchGenRef.current += 1
     const filters = parseFilters(filterFromUrl)
     if (!q.trim() && filters.categories.length === 0 && filters.sources.length === 0) return
     let cancelled = false
     ;(async () => {
       setIsLoading(true)
       try {
-        const data = await articlesApi.search(q, filters)
+        const data = await articlesApi.search(q, filters, 1)
         if (cancelled) return
         setArticles(data?.articles ?? [])
         setTotal(data?.total ?? 0)
+        setPage(1)
       } catch {
         if (!cancelled) setArticles([])
       } finally {
@@ -93,6 +99,33 @@ export default function SearchPage() {
     })()
     return () => { cancelled = true }
   }, [q, filterFromUrl])
+
+  const hasMore = page * SEARCH_PAGE_SIZE < total
+
+  const loadMore = async () => {
+    if (loadingMore || !hasMore) return
+    const gen = searchGenRef.current
+    const next = page + 1
+    setLoadingMore(true)
+    try {
+      const data = await articlesApi.search(q, parseFilters(filterFromUrl), next)
+      if (gen !== searchGenRef.current) return
+      const list = data?.articles ?? []
+      // 페이지 사이에 새 기사가 들어오면 앞 페이지 기사가 밀려 다시 올 수 있어 id 로 거른다.
+      setArticles(prev => {
+        const seen = new Set(prev.map(a => a.id))
+        return [...prev, ...list.filter(a => !seen.has(a.id))]
+      })
+      const newTotal = data?.total ?? total
+      setTotal(newTotal)
+      // 빈 페이지가 오면 total 과 상관없이 더 이상 불러오지 않도록 마지막 페이지로 맞춘다.
+      setPage(list.length > 0 ? next : Math.ceil(newTotal / SEARCH_PAGE_SIZE))
+    } catch {
+      // 실패하면 버튼이 그대로 남아 다시 누를 수 있다
+    } finally {
+      setLoadingMore(false)
+    }
+  }
 
   useEffect(() => {
     const handler = (e) => {
@@ -359,6 +392,14 @@ export default function SearchPage() {
               </div>
               )
             })}
+          </div>
+        )}
+
+        {!isLoading && articles.length > 0 && hasMore && (
+          <div className="search-more-wrap">
+            <button className="search-more-btn" onClick={loadMore} disabled={loadingMore}>
+              {loadingMore ? '불러오는 중...' : `더 보기 (${articles.length.toLocaleString()} / ${total.toLocaleString()})`}
+            </button>
           </div>
         )}
       </div>

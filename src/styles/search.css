@@ -320,6 +320,36 @@
   font-size: 16px;
 }
 
+/* ── Load more (메인 화면 '더 보기' 고스트 버튼과 같은 모양) ── */
+.search-more-wrap {
+  margin-top: 16px;
+}
+
+.search-more-btn {
+  display: block;
+  width: 100%;
+  padding: 11px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #243044;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.search-more-btn:hover:not(:disabled) {
+  background: #eef2f7;
+  border-color: #cbd5e1;
+}
+
+.search-more-btn:disabled {
+  color: #94a3b8;
+  cursor: default;
+}
+
 /* ── Shared badges ── */
 .cat-badge {
   border-radius: 5px;

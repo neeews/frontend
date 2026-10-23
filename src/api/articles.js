@@ -1,5 +1,8 @@
 import { authRequest as request } from './client'
 
+// 검색 한 페이지에 받는 기사 수. 백엔드 /search 의 limit 파라미터로 그대로 넘어간다.
+export const SEARCH_PAGE_SIZE = 10
+
 const toList = (data, key) => (Array.isArray(data) ? data : (data?.[key] ?? []))
 
 export const articlesApi = {
@@ -21,7 +24,7 @@ export const articlesApi = {
   getById: (id) => request(`/articles/${id}`),
   // returns { total, articles }
   search: (q, { categories = [], sources = [] } = {}, page = 1) => {
-    const params = new URLSearchParams({ q, page, limit: 10 })
+    const params = new URLSearchParams({ q, page, limit: SEARCH_PAGE_SIZE })
     categories.forEach(c => params.append('categories', c))
     sources.forEach(s => params.append('sources', s))
     return request(`/search?${params.toString()}`)
