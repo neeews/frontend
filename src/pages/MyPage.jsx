@@ -69,7 +69,13 @@ export default function MyPage() {
 
   const deleteAccount = async () => {
     if (!window.confirm('정말로 탈퇴하시겠습니까? 이 작업은 되돌릴 수 없습니다.')) return
-    try { await articlesApi.deleteMe() } catch {}
+    try {
+      await articlesApi.deleteMe()
+    } catch (err) {
+      // 탈퇴가 안 됐는데 로그아웃시키면 사용자는 탈퇴된 줄 안다.
+      window.alert(err.message || '회원 탈퇴에 실패했습니다. 잠시 후 다시 시도해주세요.')
+      return
+    }
     await logout()
     navigate('/')
   }
