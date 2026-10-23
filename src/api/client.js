@@ -28,3 +28,65 @@ export async function parseResponse(res) {
   if (!text) return null
   try { return JSON.parse(text) } catch { return null }
 }
+
+function clearSession() {
+  localStorage.removeItem('accessToken')
+  localStorage.removeItem('refreshToken')
+  localStorage.removeItem('user')
+  window.dispatchEvent(new Event('auth:logout'))
+}
+
+// 백엔드는 재발급할 때 쓴 refresh token 을 지운다(rotation). 동시에 만료를 만난 요청들이
+// 각자 재발급하면 두 번째부터는 이미 지워진 토큰을 내밀어 실패하고 멀쩡한 사용자가 로그아웃된다.
+// 그래서 진행 중인 재발급이 있으면 새로 보내지 않고 그 결과를 같이 기다린다.
+let refreshing = null
+
+// true: 재발급 성공 / false: 서버가 거절(토큰 만료·무효) / throw: 네트워크 오류
+function refreshTokens() {
+  if (!refreshing) {
+    refreshing = (async () => {
+      const refreshToken = localStorage.getItem('refreshToken')
+      if (!refreshToken) return false
+      const res = await fetch(`${BASE}/auth/token/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshToken }),
+      })
+      if (!res.ok) return false
+      const data = await res.json()
+      localStorage.setItem('accessToken', data.accessToken)
+      localStorage.setItem('refreshToken', data.refreshToken)
+      if (data.user) localStorage.setItem('user', JSON.stringify(data.user))
+      window.dispatchEvent(new CustomEvent('auth:token-refreshed', { detail: data }))
+      return true
+    })().finally(() => { refreshing = null })
+  }
+  return refreshing
+}
+
+// 인증 헤더를 붙여 요청하고, 401/403 이면 토큰을 재발급한 뒤 한 번 재시도한다.
+// (백엔드 Spring Security가 인증 만료 시 401이 아닌 403을 반환함)
+export async function authRequest(path, options = {}, retry = true) {
+  const usedToken = localStorage.getItem('accessToken')
+  const res = await fetch(`${BASE}${path}`, { ...options, headers: authHeaders(options) })
+
+  if ((res.status === 401 || res.status === 403) && retry) {
+    // 응답을 기다리는 사이 다른 요청이 이미 재발급을 끝냈다면 새 토큰으로 다시 보내기만 한다.
+    const currentToken = localStorage.getItem('accessToken')
+    if (currentToken && currentToken !== usedToken) return authRequest(path, options, false)
+
+    let refreshed
+    try {
+      refreshed = await refreshTokens()
+    } catch {
+      // 서버에 닿지 못한 것이지 토큰이 만료된 게 아니므로 로그아웃시키지 않는다.
+      throw new Error('서버에 연결할 수 없습니다. 잠시 후 다시 시도해주세요.')
+    }
+    if (refreshed) return authRequest(path, options, false)
+
+    clearSession()
+    throw new Error('인증이 만료되었습니다. 다시 로그인해주세요.')
+  }
+
+  return parseResponse(res)
+}

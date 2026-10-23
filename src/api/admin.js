@@ -1,9 +1,4 @@
-import { BASE, authHeaders, parseResponse } from './client'
-
-async function request(path, options = {}) {
-  const res = await fetch(`${BASE}${path}`, { headers: authHeaders(options), ...options })
-  return parseResponse(res)
-}
+import { authRequest as request } from './client'
 
 export const adminApi = {
   getSuggestions: () => request('/admin/suggestions'),

@@ -38,7 +38,7 @@ export function AuthProvider({ children }) {
     articlesApi.validateSession().catch(() => {})
   }, [])
 
-  // articles.js가 토큰 갱신/만료 시 CustomEvent로 알려줌
+  // client.js(authRequest)가 토큰 갱신/만료 시 CustomEvent로 알려줌
   useEffect(() => {
     const onRefreshed = (e) => {
       setToken(e.detail.accessToken)
