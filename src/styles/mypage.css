@@ -1,365 +1,733 @@
-/* ── Page ── */
+/* ── 마이페이지 ──
+   모든 CSS 가 전역 번들이라 클래스는 전부 mypage- 로 시작한다. */
 .mypage {
   min-height: 100vh;
-  background: #f1f5f9;
-}
-
-/* ── Header ── */
-.mypage-header {
-  background: #fff;
-  border-bottom: 1px solid #e2e8f0;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
-}
-
-.mypage-header-inner {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 24px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.mypage-header-inner h1 {
-  font-size: 20px;
-  font-weight: 800;
-  color: #0f172a;
-}
-
-/* ── Content ── */
-.mypage-content {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 28px 24px;
   display: flex;
   flex-direction: column;
+}
+
+.mypage-body {
+  width: 100%;
+  max-width: calc(760px + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 28px var(--gutter) 96px;
+}
+
+.mypage-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mypage-interest,
+.mypage-desk-chip,
+.mypage-avatar,
+.mypage-role,
+.mypage-briefing-tag,
+.mypage-switch-state,
+.mypage-toc {
+  user-select: none;
+}
+
+/* ── 목차 (넓은 화면만) ── */
+.mypage-toc { display: none; }
+
+@media (min-width: 1024px) {
+  .mypage-body {
+    max-width: calc(168px + 48px + 760px + var(--gutter) * 2);
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .mypage-toc {
+    display: block;
+    position: sticky;
+    top: 94px; /* 한 줄 헤더 70px + 여백 */
+    margin-top: 52px; /* '뒤로' 아래 프로필 굵은 선과 높이를 맞춘다 */
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1120px) {
+  .mypage-toc { top: 121px; } /* 헤더가 두 줄(≈97px)이 되는 폭 */
+}
+
+.mypage-toc-title {
+  padding-top: 12px;
+  border-top: var(--rule);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.mypage-toc-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.mypage-toc-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--graphite);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: padding-left 0.12s, color 0.12s;
+}
+
+.mypage-toc-link:hover { color: var(--ink); }
+
+.mypage-toc-link.active {
+  padding-left: 12px;
+  color: var(--ink);
+  font-weight: 800;
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+
+/* 브리핑 = 뉴스(노랑) + AI(하늘) 한 통. 목차에서도 두 색을 붙여 보여 준다. */
+.mypage-toc-swatches {
+  flex-shrink: 0;
+  width: 16px;
+  height: 8px;
+  background: linear-gradient(90deg, var(--marker-news) 50%, var(--marker-ai) 50%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+/* ── 프로필 ── */
+.mypage-profile {
+  margin-top: 20px;
+  padding: 16px 0 40px;
+  border-top: var(--rule);
+  display: flex;
+  align-items: center;
   gap: 24px;
 }
 
-/* ── Profile ── */
-.profile-section {
-  background: #fff;
-  border-radius: 16px;
-  padding: 28px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.profile-avatar {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: #243044;
+.mypage-avatar {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
-  font-weight: 800;
-  color: #fff;
-  flex-shrink: 0;
+  background: var(--ink);
+  color: var(--marker);
+  font-size: 44px;
+  font-weight: 900;
 }
 
-.profile-info {
+.mypage-profile-info {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
-.profile-name {
-  font-size: 20px;
+.mypage-name {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.mypage-role {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 7px;
+  border: 1.5px solid var(--ink);
+  font-size: 13px;
   font-weight: 800;
-  color: #0f172a;
+  letter-spacing: 0;
+  line-height: 1.4;
+  vertical-align: 0.5em;
 }
 
-.profile-email {
+.mypage-email {
+  font-size: 16px;
+  color: var(--graphite);
+  overflow-wrap: anywhere;
+}
+
+.mypage-joined {
   font-size: 14px;
-  color: #64748b;
+  color: var(--muted);
 }
 
-.profile-joined {
+/* ── 아침 브리핑 ──
+   이 화면에서 가장 먼저 눈에 들어와야 하는 구역. 다른 구역(가는 선 + 24px 제목)과 달리
+   굵은 선 + 큰 제목으로 시작하고, 오른쪽에 '한 통에 담기는 것'을 편지 모양으로 붙인다. */
+.mypage-briefing {
+  padding: 14px 0 48px;
+  border-top: var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+@media (min-width: 720px) {
+  .mypage-briefing {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+.mypage-briefing-main { min-width: 0; }
+
+.mypage-briefing-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.mypage-briefing-title {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.mypage-briefing-tag {
+  padding: 3px 8px;
+  border: 1.5px solid var(--field);
+  color: var(--muted);
   font-size: 13px;
-  color: #94a3b8;
-}
-
-/* ── Interests ── */
-.interests-section {
-  background: #fff;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-}
-
-.interests-section h2 {
-  font-size: 17px;
   font-weight: 800;
-  color: #0f172a;
-  margin-bottom: 6px;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
-.interests-subtitle {
+.mypage-briefing-tag.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mypage-briefing-desc {
+  margin-top: 10px;
+  max-width: 30em;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+
+.mypage-briefing-to {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 18px 0 0;
+}
+
+.mypage-briefing-to dt {
   font-size: 13px;
-  color: #94a3b8;
-  margin-bottom: 16px;
+  font-weight: 700;
+  color: var(--muted);
 }
 
-.interests-grid {
+.mypage-briefing-to dd {
+  margin: 0;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* 스위치 줄: 위아래 가는 선으로 '여기서 켜고 끈다'를 한 칸으로 묶는다 */
+.mypage-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mypage-switch-label {
+  margin-right: auto;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.mypage-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 60px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mypage-switch:hover:not(:disabled, [aria-disabled='true']) { background: var(--tint); }
+
+.mypage-switch:focus-visible { outline-offset: 3px; }
+
+.mypage-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  background: var(--read);
+  transition: transform 0.15s;
+}
+
+.mypage-switch[aria-checked='true'] {
+  background: var(--ink);
+}
+
+.mypage-switch[aria-checked='true']:hover:not(:disabled, [aria-disabled='true']) { background: var(--ink); }
+
+/* 켜면 손잡이가 뉴스 노랑 + AI 하늘색 반반이 된다: 두 데스크가 한 통에 온다 */
+.mypage-switch[aria-checked='true'] .mypage-switch-knob {
+  transform: translateX(28px);
+  background: linear-gradient(90deg, var(--marker-news) 50%, var(--marker-ai) 50%);
+}
+
+.mypage-switch:disabled,
+.mypage-switch[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mypage-switch-state {
+  width: 3.2em;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--graphite);
+}
+
+.mypage-briefing-status {
+  min-height: 1.5em;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--graphite);
+}
+
+.mypage-briefing-status.is-ok { color: var(--ok); }
+.mypage-briefing-status.is-error { color: var(--danger); }
+
+.mypage-briefing-note {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.mypage-briefing-fail {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* 편지: 각진 2px 잉크 테두리, 안은 흰 종이 그대로 */
+.mypage-letter {
+  margin: 0;
+  border: 2px solid var(--ink);
+}
+
+.mypage-letter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  padding: 12px 16px 11px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.mypage-letter-head strong {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.mypage-letter-head span {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mypage-letter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+}
+
+.mypage-letter-row {
+  --row-color: var(--marker-news);
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 13px 0;
+}
+
+.mypage-letter-row--ai { --row-color: var(--marker-ai); }
+
+.mypage-letter-row + .mypage-letter-row { border-top: 1px solid var(--hairline); }
+
+/* 뉴스에서 AI 로 넘어가는 자리는 잉크 선으로 한 번 끊는다 */
+.mypage-letter-row--news + .mypage-letter-row--ai { border-top-color: var(--ink); }
+
+.mypage-letter-swatch {
+  grid-row: span 2;
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  background: var(--row-color);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.mypage-letter-label {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.mypage-letter-detail {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.mypage-letter-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.interest-chip {
-  padding: 8px 18px;
-  border-radius: 20px;
-  border: 2px solid;
-  background: transparent;
-  font-size: 13px;
+  gap: 4px 16px;
+  padding: 10px 16px 11px;
+  border-top: 1px solid var(--ink);
+  font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s;
+  color: var(--graphite);
 }
 
-.interest-chip.selected {
-  background: #243044;
-  border-color: transparent;
-  color: #fff;
+.mypage-letter-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.interest-chip:hover:not(.selected) {
-  opacity: 0.75;
+.mypage-letter-key::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--marker-news);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
 }
 
-.btn-save-interests {
-  padding: 10px 24px;
-  background: #243044;
-  color: #fff;
-  border: none;
-  border-radius: 10px;
+.mypage-letter-key--ai::before { background: var(--marker-ai); }
+
+/* ── 구역 공통 ── */
+.mypage-section {
+  padding: 14px 0 48px;
+  border-top: 1px solid var(--ink);
+}
+
+.mypage-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.mypage-section-title {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.mypage-section-title:focus,
+.mypage-briefing-title:focus { outline: none; }
+
+.mypage-count {
+  margin-left: 8px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mypage-section-desc {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+
+.mypage-clear-btn { color: var(--graphite); }
+
+.mypage-clear-btn:hover { color: var(--danger); }
+
+/* 불러오는 중 · 실패 · 빈 상태 */
+.mypage-state {
+  padding: 24px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.mypage-state--error {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.mypage-state--error p {
+  color: var(--graphite);
+  font-weight: 600;
+}
+
+.mypage-inline-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.mypage-inline-link:hover { background: var(--marker-underlay); }
+
+/* 결과 한 줄 (role="status"). 비어 있으면 높이를 차지하지 않는다. */
+.mypage-notice {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--graphite);
+  overflow-wrap: anywhere;
+}
+
+.mypage-notice:empty { margin: 0; }
+
+.mypage-notice.is-error { color: var(--danger); }
+
+.mypage-save-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 24px;
+}
+
+.mypage-save-row .mypage-notice { margin: 0; flex: 1 1 220px; }
+
+/* ── 데스크 거르기 [전체 · 뉴스 · AI] ── */
+.mypage-desk-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.mypage-desk-chip {
+  --chip-color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 700;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.btn-save-interests:hover { opacity: 0.88; }
-
-/* ── Bookmarks ── */
-.bookmarks-section {
-  background: #fff;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-}
-
-.bookmarks-section h2 {
-  font-size: 17px;
-  font-weight: 800;
-  color: #0f172a;
-  margin-bottom: 16px;
-}
-
-.bookmark-empty {
-  text-align: center;
-  padding: 32px 0;
-  color: #94a3b8;
-  font-size: 15px;
-}
-
-.bookmark-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.bookmark-item {
-  display: flex;
-  gap: 14px;
-  padding: 16px 0;
-  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.12s;
 }
 
-.bookmark-item:last-child { border-bottom: none; }
+.mypage-desk-chip--news { --chip-color: var(--marker-news); }
+.mypage-desk-chip--ai { --chip-color: var(--marker-ai); }
 
-.bookmark-item:hover { background: #fafafa; }
+.mypage-desk-chip:hover:not(.active) { background: var(--tint); }
 
-.bookmark-thumb {
-  width: 80px;
-  height: 60px;
-  border-radius: 8px;
-  flex-shrink: 0;
-  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+.mypage-desk-swatch {
+  width: 9px;
+  height: 9px;
+  background: var(--chip-color);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
 }
 
-.bookmark-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.bookmark-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #1e293b;
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.bookmark-byline {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ── Suggestion form ── */
-.suggestion-form-section {
-  background: #fff;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-}
-
-.suggestion-form-section h2 {
-  font-size: 17px;
-  font-weight: 800;
-  color: #0f172a;
-  margin-bottom: 6px;
-}
-
-.suggestion-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.suggestion-input,
-.suggestion-textarea {
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 14px;
-  font-family: inherit;
-  color: #0f172a;
-  resize: vertical;
-}
-
-.suggestion-input:focus,
-.suggestion-textarea:focus {
-  outline: none;
-  border-color: #4a5b7d;
-}
-
-.suggestion-form .btn-save-interests {
-  align-self: flex-start;
-}
-
-.suggestion-form .btn-save-interests:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.suggestion-error {
-  font-size: 13px;
-  color: #ef4444;
-}
-
-/* ── Actions ── */
-.mypage-actions {
-  background: #fff;
-  border-radius: 16px;
-  padding: 20px 24px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.btn-logout {
-  padding: 12px 28px;
-  background: #0f172a;
-  color: #fff;
-  border: none;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.btn-logout:hover { opacity: 0.8; }
-
-.btn-delete-account {
-  padding: 12px 28px;
-  background: transparent;
-  color: #ef4444;
-  border: 2px solid #ef4444;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.btn-delete-account:hover {
-  background: #ef4444;
-  color: #fff;
-}
-
-/* ── Shared ── */
-.back-btn {
-  background: none;
-  border: none;
-  font-size: 14px;
+.mypage-desk-count {
+  color: var(--muted);
   font-weight: 600;
-  color: #64748b;
-  cursor: pointer;
-  padding: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 색만으로 구분하지 않도록 선택된 칸은 테두리도 안쪽으로 한 겹 더 굵게 (검색 필터 칩과 같은 약속) */
+.mypage-desk-chip.active {
+  background: var(--chip-color);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.mypage-desk-chip.active .mypage-desk-count { color: var(--ink); }
+
+.mypage-desk-chip--all.active { color: var(--paper); }
+.mypage-desk-chip--all.active .mypage-desk-count { color: var(--paper); }
+
+/* ── 기사 목록 (북마크 · 읽은 기사) ── */
+.mypage-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.mypage-row { padding: 18px 0; }
+
+.mypage-row + .mypage-row { border-top: 1px solid var(--hairline); }
+
+.mypage-row--removable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  column-gap: 12px;
+  align-items: start;
+}
+
+.mypage-story {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: color 0.15s;
-  flex-shrink: 0;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }
 
-.back-btn:hover { color: #0f172a; }
-
-.cat-badge {
-  border-radius: 5px;
-  padding: 2px 8px;
-  font-size: 11px;
+.mypage-story-title {
+  font-size: 18px;
   font-weight: 700;
-  color: #fff;
-  align-self: flex-start;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
-.article-time { font-size: 12px; color: #94a3b8; }
-.article-source { font-size: 12px; font-weight: 600; color: #4a5b7d; }
-
-.page-loading {
-  min-height: 60vh;
+.mypage-remove-btn {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-top: -6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mypage-remove-btn:hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.mypage-list-note {
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── 관심 분야 ── */
+.mypage-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.mypage-interest {
+  height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
   font-size: 16px;
-  color: #94a3b8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mypage-interest:hover:not(.selected) { background: var(--tint); }
+
+.mypage-interest.selected {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ── 건의 ── */
+.mypage-suggestion {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.mypage-field {
+  border: 1.5px solid var(--field);
+  border-radius: 0;
+  padding: 14px 16px;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.mypage-field--area {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.mypage-field::placeholder { color: var(--read); }
+
+.mypage-field:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink), 0 5px 0 var(--marker);
+}
+
+.mypage-suggestion .mypage-save-row { margin-top: 6px; }
+
+/* ── 계정 ── */
+.mypage-account { padding-bottom: 0; }
+
+.mypage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
 }
 
 /* ── Responsive ── */
 @media (max-width: 600px) {
-  .mypage-content { padding: 16px; }
-  .profile-section { flex-direction: column; text-align: center; }
-  .mypage-actions { flex-direction: column; }
+  .mypage { --gutter: 16px; }
+  .mypage-body { padding-top: 16px; padding-bottom: 72px; }
+  .mypage-profile { gap: 16px; padding-bottom: 32px; }
+  .mypage-avatar { width: 64px; height: 64px; font-size: 32px; }
+  .mypage-name { font-size: 28px; }
+  .mypage-briefing-title { font-size: 28px; }
+  .mypage-briefing-desc { font-size: 16px; }
+  .mypage-section,
+  .mypage-briefing { padding-bottom: 40px; }
+  .mypage-interest { padding: 0 14px; font-size: 15px; }
+  .mypage-story-title { font-size: 17px; }
+  .mypage-actions .btn { flex: 1 1 100%; }
 }

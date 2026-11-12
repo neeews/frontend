@@ -49,6 +49,20 @@ export const articlesApi = {
   validateSession: () => request('/users/me/search-history'),
   deleteMe: () => request('/users/me', { method: 'DELETE' }),
 
+  // ── 내 정보 ──
+  // UserResponse { id, name, email, role, createdAt, briefingSubscribed }.
+  // 로그인 때 저장한 user 는 구독 상태가 바뀌어도 갱신되지 않으므로, 구독 상태는 늘 여기서 새로 읽는다.
+  getProfile: () => request('/users/me'),
+  // 아침 브리핑 메일 구독. 응답 { subscribed } 가 실제로 저장된 값이다.
+  updateBriefing: (subscribed) =>
+    request('/users/me/briefing', { method: 'PUT', body: JSON.stringify({ subscribed }) })
+      .then(d => Boolean(d?.subscribed)),
+
+  // ── 읽은 기사 기록 (서버) ──
+  // 마지막으로 읽은 순서로 최근 50건. 항목은 ArticleResponse 이고 read 는 늘 true 다 (읽은 시각은 내려오지 않는다).
+  getReadHistory: () => request('/users/me/history').then(d => toList(d, 'articles')),
+  removeReadHistory: (id) => request(`/users/me/history/${id}`, { method: 'DELETE' }),
+  clearReadHistory: () => request('/users/me/history', { method: 'DELETE' }),
   submitSuggestion: (title, content) =>
     request('/suggestions', { method: 'POST', body: JSON.stringify({ title, content }) }),
 }
