@@ -12,7 +12,8 @@ export function authHeaders(options = {}) {
   }
 }
 
-export async function parseResponse(res) {
+// as: 'json'(기본) | 'text' — 브리핑 미리보기처럼 HTML 을 그대로 돌려주는 API 는 'text' 로 받는다.
+export async function parseResponse(res, as = 'json') {
   if (!res.ok) {
     const text = await res.text()
     // 서버가 본문 없이 상태코드만 주면 statusText 도 비어 있어 메시지가 빈 문자열이 된다.
@@ -21,10 +22,14 @@ export async function parseResponse(res) {
     if (text) {
       try { message = JSON.parse(text).message ?? message } catch { message = text }
     }
-    throw new Error(message)
+    const error = new Error(message)
+    // 백엔드는 처리 못 한 예외를 모두 '서버에 연결할 수 없습니다.'(500)로 감싸서, 원인을 가르려면 상태코드가 필요하다.
+    error.status = res.status
+    throw error
   }
   if (res.status === 204) return null
   const text = await res.text()
+  if (as === 'text') return text
   if (!text) return null
   try { return JSON.parse(text) } catch { return null }
 }
@@ -66,9 +71,11 @@ function refreshTokens() {
 
 // 인증 헤더를 붙여 요청하고, 401/403 이면 토큰을 재발급한 뒤 한 번 재시도한다.
 // (백엔드 Spring Security가 인증 만료 시 401이 아닌 403을 반환함)
+// options.as: 'json'(기본) | 'text' — 응답을 어떻게 읽을지. fetch 에는 넘기지 않는다.
 export async function authRequest(path, options = {}, retry = true) {
+  const { as = 'json', ...fetchOptions } = options
   const usedToken = localStorage.getItem('accessToken')
-  const res = await fetch(`${BASE}${path}`, { ...options, headers: authHeaders(options) })
+  const res = await fetch(`${BASE}${path}`, { ...fetchOptions, headers: authHeaders(fetchOptions) })
 
   if ((res.status === 401 || res.status === 403) && retry) {
     // 응답을 기다리는 사이 다른 요청이 이미 재발급을 끝냈다면 새 토큰으로 다시 보내기만 한다.
@@ -88,5 +95,5 @@ export async function authRequest(path, options = {}, retry = true) {
     throw new Error('인증이 만료되었습니다. 다시 로그인해주세요.')
   }
 
-  return parseResponse(res)
+  return parseResponse(res, as)
 }

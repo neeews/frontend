@@ -1,20 +1,29 @@
-import { useState, useEffect, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { adminApi } from '../api/admin'
 import LabelingPanel from '../components/LabelingPanel'
 import HealthPanel from '../components/HealthPanel'
 import VisitorsPanel from '../components/VisitorsPanel'
+import CollectPanel from '../components/admin/CollectPanel'
+import BriefingPanel from '../components/admin/BriefingPanel'
 import '../styles/admin.css'
 
+// key 는 주소의 ?tab= 값이다. 이모지 아이콘은 잉크·종이 체계와 맞지 않아 글자만 둔다.
 const NAV_ITEMS = [
-  { key: 'suggestions', label: '건의함', icon: '💬', available: true },
-  { key: 'labeling', label: '중요도 라벨링', icon: '🏷️', available: true },
-  { key: 'health', label: '헬스체크', icon: '🩺', available: true },
-  { key: 'visitors', label: '방문자 통계', icon: '📈', available: true },
-  { key: 'members', label: '회원 관리', icon: '👥', available: false },
-  { key: 'content', label: '콘텐츠 관리', icon: '📰', available: false },
-  { key: 'settings', label: '설정', icon: '⚙️', available: false },
+  { key: 'suggestions', label: '건의함', available: true },
+  { key: 'labeling', label: '중요도 라벨링', available: true },
+  { key: 'health', label: '헬스체크', available: true },
+  { key: 'briefing', label: '아침 브리핑', available: true },
+  { key: 'collect', label: '수집 관리', available: true },
+  { key: 'visitors', label: '방문자 통계', available: true },
+  { key: 'members', label: '회원 관리', available: false },
+  { key: 'settings', label: '설정', available: false },
 ]
+
+const DEFAULT_TAB = 'suggestions'
+// 수집 작업이 끝난 뒤 사이드바에 '완료'/'실패'를 보여 주는 시간
+const FLASH_MS = 6000
+const AVAILABLE_KEYS = new Set(NAV_ITEMS.filter(n => n.available).map(n => n.key))
 
 const FILTERS = [
   { key: 'ALL', label: '전체' },
@@ -194,21 +203,69 @@ function SuggestionsPanel() {
   )
 }
 
-function ComingSoonPanel({ label }) {
-  return (
-    <div className="admin-coming-soon">
-      <div className="coming-soon-icon">🚧</div>
-      <h3>{label}</h3>
-      <p>준비 중인 기능입니다.</p>
-    </div>
-  )
-}
-
 export default function AdminPage() {
   const navigate = useNavigate()
-  const [activeNav, setActiveNav] = useState('suggestions')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tabParam = searchParams.get('tab')
+  const activeNav = AVAILABLE_KEYS.has(tabParam) ? tabParam : DEFAULT_TAB
 
-  const activeItem = NAV_ITEMS.find(n => n.key === activeNav)
+  // 수집 작업은 응답까지 몇 분 걸린다. 다른 메뉴를 보는 사이 결과를 잃지 않게 한 번 연 뒤로는 숨겨 두기만 한다.
+  // 아침 브리핑도 테스트 발송 중에 메뉴를 옮겨도 결과가 남게 같은 방식으로 둔다.
+  const [keepCollect, setKeepCollect] = useState(activeNav === 'collect')
+  const [keepBriefing, setKeepBriefing] = useState(activeNav === 'briefing')
+  const [collectBusy, setCollectBusy] = useState(false)
+  // 작업이 끝난 뒤 사이드바에 잠깐 보이는 'ok' | 'fail'
+  const [collectFlash, setCollectFlash] = useState(null)
+  // 수집 메뉴 밖에 있을 때 결과는 숨은 영역에만 생기므로, 숨지 않는 알림 영역에 한 줄 넣어 읽어 준다.
+  const [announcement, setAnnouncement] = useState('')
+
+  // 실행 중에 시작한 작업의 콜백이 끝날 때의 메뉴를 알 수 있게 ref 로 둔다.
+  const activeNavRef = useRef(activeNav)
+  useEffect(() => { activeNavRef.current = activeNav }, [activeNav])
+
+  const flashTimerRef = useRef(null)
+  useEffect(() => () => clearTimeout(flashTimerRef.current), [])
+
+  const handleCollectBusy = useCallback(value => {
+    if (value) {
+      clearTimeout(flashTimerRef.current)
+      setCollectFlash(null)
+    }
+    setCollectBusy(value)
+  }, [])
+
+  const handleTaskDone = useCallback(record => {
+    clearTimeout(flashTimerRef.current)
+    setCollectFlash(record.ok ? 'ok' : 'fail')
+    flashTimerRef.current = setTimeout(() => setCollectFlash(null), FLASH_MS)
+    if (activeNavRef.current !== 'collect') {
+      setAnnouncement(record.ok
+        ? `수집 작업이 끝났어요. ${record.title}: ${record.summary}`
+        : `수집 작업이 실패했어요: ${record.title} — ${record.summary}`)
+    }
+  }, [])
+
+  const goHome = () => {
+    if (collectBusy && !window.confirm('수집 작업이 아직 진행 중이에요. 떠나도 서버 작업은 계속되지만 이 화면에서 결과를 받지 못해요. 떠날까요?')) return
+    navigate('/')
+  }
+
+  const selectTab = key => {
+    if (!AVAILABLE_KEYS.has(key)) return
+    if (key === 'collect') setKeepCollect(true)
+    if (key === 'briefing') setKeepBriefing(true)
+    // 새 알림이 같은 문장이어도 다시 읽히게, 메뉴를 옮길 때 이전 알림을 비운다.
+    setAnnouncement('')
+    const next = new URLSearchParams(searchParams)
+    if (key === DEFAULT_TAB) next.delete('tab')
+    else next.set('tab', key)
+    setSearchParams(next, { replace: true })
+  }
+
+  const available = NAV_ITEMS.filter(n => n.available)
+  const upcoming = NAV_ITEMS.filter(n => !n.available)
+  const showCollect = activeNav === 'collect' || keepCollect
+  const showBriefing = activeNav === 'briefing' || keepBriefing
 
   return (
     <div className="admin-page">
@@ -218,36 +275,71 @@ export default function AdminPage() {
             <h1>관리자 페이지</h1>
             <span className="admin-badge">ADMIN</span>
           </div>
-          <button className="admin-home-btn" onClick={() => navigate('/')}>
+          <button className="admin-home-btn" onClick={goHome}>
             ← 홈으로
           </button>
         </div>
       </header>
 
       <div className="admin-body">
-        <nav className="admin-sidebar">
-          {NAV_ITEMS.map(item => (
-            <button
-              key={item.key}
-              className={`admin-nav-item${activeNav === item.key ? ' active' : ''}${!item.available ? ' disabled' : ''}`}
-              onClick={() => item.available && setActiveNav(item.key)}
-              disabled={!item.available}
-            >
-              <span className="nav-icon">{item.icon}</span>
-              <span className="nav-label">{item.label}</span>
-              {!item.available && <span className="nav-soon">준비 중</span>}
-            </button>
-          ))}
+        <nav className="admin-sidebar" aria-label="관리 메뉴">
+          <ul className="admin-nav-list">
+            {available.map(item => (
+              <li key={item.key}>
+                <button
+                  type="button"
+                  className={`admin-nav-item${activeNav === item.key ? ' active' : ''}`}
+                  aria-current={activeNav === item.key ? 'page' : undefined}
+                  onClick={() => selectTab(item.key)}
+                >
+                  <span className="nav-label">{item.label}</span>
+                  {item.key === 'collect' && collectBusy && (
+                    <span className="admin-nav-running">실행 중</span>
+                  )}
+                  {item.key === 'collect' && !collectBusy && collectFlash && (
+                    <span className={`admin-nav-running admin-nav-running--${collectFlash}`}>
+                      {collectFlash === 'ok' ? '완료' : '실패'}
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+          {upcoming.length > 0 && (
+            <div className="admin-nav-upcoming">
+              <p className="admin-nav-group">준비 중</p>
+              <ul className="admin-nav-list">
+                {upcoming.map(item => (
+                  <li key={item.key}>
+                    <span className="admin-nav-item disabled" aria-disabled="true">
+                      <span className="nav-label">{item.label}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </nav>
 
         <main className="admin-content">
-          {!activeItem?.available && <ComingSoonPanel label={activeItem?.label ?? ''} />}
           {activeNav === 'suggestions' && <SuggestionsPanel />}
           {activeNav === 'labeling' && <LabelingPanel />}
           {activeNav === 'health' && <HealthPanel />}
+          {showBriefing && (
+            <div className="admin-keep" hidden={activeNav !== 'briefing'}>
+              <BriefingPanel />
+            </div>
+          )}
+          {showCollect && (
+            <div className="admin-keep" hidden={activeNav !== 'collect'}>
+              <CollectPanel onBusyChange={handleCollectBusy} onTaskDone={handleTaskDone} />
+            </div>
+          )}
           {activeNav === 'visitors' && <VisitorsPanel />}
         </main>
       </div>
+
+      <p className="sr-only" role="status" aria-live="polite">{announcement}</p>
     </div>
   )
 }
