@@ -1,17 +1,67 @@
+/* ── 디자인 토큰 ──
+   흰 종이 위 검정 잉크, 강조는 형광펜 하나.
+   형광펜은 '표시해 둔 것'(속보·선택된 카테고리·검색어·1위)에만 쓴다.
+   데스크마다 형광펜 색이 다르다: 뉴스 = 노랑, AI = 하늘색.
+   화면 최상위 요소에 .desk-ai 를 붙이면 그 안의 --marker 가 하늘색으로 바뀐다. */
+:root {
+  --marker-news: #ffe500;
+  --marker-ai: #5ce1ff;
+
+  --paper: #fff;
+  --ink: #000;
+  --graphite: #4d4d4d;   /* 본문 보조 글 (흰 바탕 대비 8.5:1) */
+  --muted: #6b6b6b;      /* 시간·출처 같은 메타 (5.3:1) */
+  --read: #a6a6a6;       /* 읽은 기사 제목 — 일부러 흐리게 */
+  --hairline: #e3e3e3;   /* 목록 사이 가는 선 */
+  --field: #bdbdbd;      /* 입력창 기본 테두리 */
+  --tint: #f4f4f4;       /* 눌렀을 때·비활성 배경 */
+  --marker: var(--marker-news); /* 지금 데스크의 형광펜 */
+  --danger: #d7261e;
+  --ok: #0a7d32;
+
+  --font: 'Wanted Sans Variable', 'Wanted Sans', -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  /* 모델 id·버전·CVE 같은 기계가 읽는 값. 글꼴을 더 받지 않고 시스템 고정폭을 쓴다. */
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'D2Coding', monospace;
+
+  /* 형광펜으로 글자 아랫부분을 칠한 효과 */
+  --marker-underlay: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%);
+
+  --container: 1200px;
+  --gutter: 24px;
+  --rule: 3px solid var(--ink);
+}
+
+/* AI 데스크. --marker-underlay 는 선언한 곳에서 var(--marker) 가 풀리므로 여기서 다시 선언해야 색이 따라온다. */
+.desk-ai {
+  --marker: var(--marker-ai);
+  --marker-underlay: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   scrollbar-gutter: stable;
+  /* 고정 헤더(한 줄 70px) 밑으로 초점 받은 항목이 숨지 않게 */
+  scroll-padding-top: 86px;
+}
+
+@media (max-width: 1120px) {
+  html { scroll-padding-top: 112px; } /* 헤더가 두 줄이 되는 폭 (layout.css) */
 }
 
 body {
   margin: 0;
-  font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color-scheme: light;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 #root {
@@ -22,8 +72,18 @@ h1, h2, h3, h4, h5, h6, p {
   margin: 0;
 }
 
-input, button {
+input, button, select, textarea {
   font-family: inherit;
+}
+
+::selection {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 /* 크롬 자동완성 시 파란 배경 제거 */
@@ -31,8 +91,8 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px #fff inset;
-  -webkit-text-fill-color: #0f172a;
-  caret-color: #0f172a;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
   transition: background-color 9999s ease-out;
 }
 
@@ -42,15 +102,237 @@ a,
 .logo, .logo-text, .logo-mark,
 .site-header, .site-footer,
 .ticker-bar,
-.admin-header, .mypage-header,
+.admin-header,
 .section-title,
-.rank-badge, .cat-badge,
+.rank-num, .cat-label,
 .status-badge, .admin-badge, .nav-soon,
 .filter-tab, .interest-chip, .admin-nav-item,
 .stat-card,
-.list-rank,
 .profile-avatar,
 .pw-rules,
 .coming-soon-icon {
   user-select: none;
+}
+
+/* ── 공통: 기사 메타 (카테고리 · 출처 · 시간) ──
+   가운뎃점 대신 굵기와 색으로 구분한다. */
+.article-byline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.cat-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+button.cat-label,
+a.cat-label {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button.cat-label:hover,
+a.cat-label:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* AI/개발 기사는 어느 화면에 나오든 AI 데스크 색으로 칠해 일반 뉴스와 구분한다.
+   링크 라벨(a.cat-label 의 background: none)보다 우선해야 해서 클래스 두 개로 건다. */
+.cat-label.cat-label--ai {
+  padding: 0 2px;
+  margin: 0 -2px;
+  background: linear-gradient(transparent 55%, var(--marker-ai) 55%, var(--marker-ai) 95%, transparent 95%);
+}
+
+.article-source {
+  font-weight: 600;
+  color: var(--graphite);
+  white-space: nowrap;
+}
+
+.article-time {
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 제목 링크(.story-link)는 color: inherit 라 같은 우선순위로는 아래에서 이긴다. 두 클래스를 함께 써서 이긴다. */
+.title-read,
+.story-link.title-read {
+  color: var(--read);
+}
+
+/* ── 공통: 기사 한 건 (.story) ──
+   제목 링크(.story-link)가 ::after 로 항목 전체를 덮어 어디를 눌러도 기사로 간다.
+   항목 안의 다른 링크(카테고리)는 z-index 로 그 위에 올린다. */
+.story {
+  position: relative;
+}
+
+.story-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.story-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.story-link:focus-visible {
+  outline: none;
+}
+
+.story:has(.story-link:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.story:hover .story-link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+.story a.cat-label,
+.story button.cat-label {
+  position: relative;
+  z-index: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── 공통 버튼 ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+.btn:disabled {
+  border-color: var(--field);
+  background: var(--tint);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.btn--line {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn--danger {
+  border-color: var(--danger);
+  background: var(--paper);
+  color: var(--danger);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: var(--paper);
+}
+
+/* 글자만 있는 버튼 */
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: -4px;
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  color: var(--graphite);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.back-btn:hover { color: var(--ink); }
+
+/* ── 공통: 불러오는 중 · 빈 화면 ── */
+.page-loading,
+.page-error {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.state-msg {
+  padding: 56px 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

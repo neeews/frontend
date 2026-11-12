@@ -4,29 +4,30 @@
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+  color: var(--ink);
   text-decoration: none;
 }
 
 .logo-mark {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   display: block;
   object-fit: contain;
-  filter: drop-shadow(0 1px 3px rgba(15, 23, 42, 0.18));
 }
 
 .logo-text {
-  font-size: 20px;
-  font-weight: 800;
-  color: #243044;
-  letter-spacing: -0.5px;
-}
-
-.title-read {
-  color: #94a3b8;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 /* 아주 좁은 화면에서는 워드마크를 숨겨 헤더 요소가 겹치지 않게 한다 */
-@media (max-width: 480px) {
+@media (max-width: 560px) {
+  /* 로고 옆에 데스크 전환이 붙어 폰 폭에서는 워드마크까지 들어갈 자리가 없다 */
+  .site-header .logo-text { display: none; }
+}
+
+@media (max-width: 400px) {
   .logo-text { display: none; }
 }

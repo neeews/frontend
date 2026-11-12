@@ -1,4 +1,4 @@
-/* ── Category nav (shared across main / search / article pages) ── */
+/* ── Category nav (상단 헤더 안) ── */
 .category-nav {
   display: flex;
   align-items: center;
@@ -15,31 +15,31 @@
 .category-nav::-webkit-scrollbar { display: none; }
 
 .cat-btn {
-  padding: 7px 14px;
+  padding: 8px 10px;
   border: none;
-  background: transparent;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #64748b;
+  background: none;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--graphite);
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
 }
 
-.cat-btn:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+a.cat-btn {
+  display: inline-block;
+  text-decoration: none;
 }
 
-.cat-btn.active {
-  background: #e8ebf1;
-  color: #243044;
-}
+.cat-btn:hover { color: var(--ink); }
 
-/* ── Category row inside a page header (search / article detail pages) ── */
-.header-category-row {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 24px 10px;
+.cat-btn:focus-visible { outline-offset: -2px; }
+
+.cat-btn.active { color: var(--ink); }
+
+/* 선택된 카테고리는 형광펜으로 칠한다 */
+.cat-btn.active .cat-btn-text {
+  background: var(--marker-underlay);
+  padding: 0 2px;
+  margin: 0 -2px;
 }

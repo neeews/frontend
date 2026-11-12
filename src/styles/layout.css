@@ -1,0 +1,213 @@
+/* ── 사이트 헤더 ── */
+.site-header {
+  /* 화면마다 본문 거터를 줄이는 폭이 달라도 공통 헤더·푸터는 같은 자리에 둔다 (480px 이하만 16px) */
+  --gutter: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+
+.header-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* 로고 + 데스크 전환은 한 덩어리로 줄지 않게 둔다 */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* ── 데스크 전환 (뉴스 | AI) ──
+   두 칸짜리 잉크 테두리 스위치. 칸마다 그 데스크의 형광펜 색 네모를 붙여
+   '노랑 = 뉴스, 하늘색 = AI' 약속을 어느 화면에서나 보여준다. */
+.desk-switch {
+  display: flex;
+  border: 2px solid var(--ink);
+}
+
+.desk-tab {
+  --desk-color: var(--marker-news);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px 0 10px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.desk-tab--ai { --desk-color: var(--marker-ai); }
+
+.desk-tab + .desk-tab { border-left: 2px solid var(--ink); }
+
+.desk-tab::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--desk-color);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.desk-tab:hover { background: var(--tint); }
+
+.desk-tab:focus-visible { outline-offset: -4px; }
+
+.desk-tab.active {
+  background: var(--ink);
+  color: var(--desk-color);
+}
+
+.desk-tab.active::before { box-shadow: none; }
+
+/* 검정 바탕 위에서는 검정 초점 테두리가 보이지 않는다 */
+.desk-tab.active:focus-visible { outline-color: var(--desk-color); }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.header-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ink);
+}
+
+.header-icon-btn:hover { background: var(--marker); }
+
+.header-link {
+  padding: 6px 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.header-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.header-link--quiet { color: var(--muted); }
+
+.header-login {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+/* 공간이 모자라면 헤더를 2줄로: 1줄 = 로고·데스크 전환 + 버튼, 2줄 = 카테고리
+   (로고 + 데스크 전환 + 카테고리 8개 + 버튼이 한 줄에 다 들어가려면 1120px 정도가 필요하다) */
+@media (max-width: 1120px) {
+  .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px var(--gutter) 0;
+    gap: 4px 16px;
+  }
+  .header-inner .category-nav {
+    order: 3;
+    flex: 0 0 100%;
+    margin: 0 -10px;
+    padding-bottom: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header { --gutter: 16px; }
+  .header-brand { gap: 10px; }
+  .desk-tab { height: 32px; padding: 0 9px 0 8px; font-size: 14px; gap: 6px; }
+  .header-actions { gap: 12px; }
+  .header-link { font-size: 14px; }
+  .header-login { height: 36px; padding: 0 14px; font-size: 14px; }
+  .site-header .cat-btn { font-size: 15px; padding: 8px 9px; }
+}
+
+/* 로그인 상태(검색 · 마이페이지 · 로그아웃)가 360px 폰에서도 한 줄에 들어가게 */
+@media (max-width: 400px) {
+  .header-brand { gap: 8px; }
+  .header-actions { gap: 8px; }
+  .header-icon-btn { width: 36px; }
+}
+
+/* ── 사이트 푸터 ── */
+.site-footer {
+  --gutter: 24px;
+  margin-top: auto;
+  border-top: var(--rule);
+}
+
+.footer-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 24px var(--gutter) 40px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.footer-brand strong {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.footer-brand span,
+.footer-copy {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  margin-left: auto;
+}
+
+.footer-links a {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .site-footer { --gutter: 16px; }
+}

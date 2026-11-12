@@ -1,17 +1,19 @@
+import { NEWS_CATEGORIES } from '../constants/desks'
 import '../styles/categoryNav.css'
 
-const CATEGORIES = ['전체', '정치', '경제', '사회', '연예/문화', '스포츠', '세계', 'IT/과학']
-
-export default function CategoryNav({ activeCategory, onSelect }) {
+// current: 표시한 카테고리가 지금 화면 그 자체면 'page', 그 카테고리에 속한 다른 화면(기사 상세)이면 'true'.
+export default function CategoryNav({ activeCategory, onSelect, current = 'page' }) {
   return (
-    <nav className="category-nav">
-      {CATEGORIES.map(cat => (
+    <nav className="category-nav" aria-label="뉴스 카테고리">
+      {NEWS_CATEGORIES.map(cat => (
         <button
           key={cat}
+          type="button"
           className={`cat-btn${activeCategory === cat ? ' active' : ''}`}
+          aria-current={activeCategory === cat ? current : undefined}
           onClick={() => onSelect(cat)}
         >
-          {cat}
+          <span className="cat-btn-text">{cat}</span>
         </button>
       ))}
     </nav>
