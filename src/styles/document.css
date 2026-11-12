@@ -1,79 +1,74 @@
 /* ── 문서형 페이지 (개인정보 처리방침·이용약관) ── */
 .doc-page {
   min-height: 100vh;
-  background: #f1f5f9;
-  padding: 40px 20px 64px;
+  padding: 40px 20px 96px;
 }
 
 .doc-wrap {
-  max-width: 800px;
+  max-width: 760px;
   margin: 0 auto;
-  background: #fff;
-  border-radius: 20px;
-  padding: 48px;
-  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.08);
-  color: #334155;
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
 .doc-back {
-  display: inline-block;
-  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 28px;
   font-size: 14px;
-  font-weight: 600;
-  color: #64748b;
+  font-weight: 700;
+  color: var(--graphite);
   text-decoration: none;
-  transition: color 0.15s;
 }
 
-.doc-back:hover { color: #0f172a; }
+.doc-back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .doc-wrap h1 {
-  font-size: 28px;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 6px;
-  letter-spacing: -0.6px;
+  padding-top: 12px;
+  border-top: var(--rule);
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  margin: 0 0 8px;
 }
 
 .doc-meta {
-  color: #94a3b8;
-  font-size: 14px;
-  margin: 0 0 32px;
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0 0 40px;
 }
 
 .doc-summary {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
+  border: 2px solid var(--ink);
   padding: 24px 24px 8px;
-  margin-bottom: 40px;
+  margin-bottom: 48px;
 }
 
 .doc-summary h2 {
-  font-size: 19px;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
   margin: 0 0 12px;
 }
 
 .doc-h2 {
-  font-size: 22px;
-  font-weight: 800;
-  color: #0f172a;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
   margin: 0 0 8px;
-  padding-top: 8px;
-  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+  border-top: var(--rule);
 }
 
-.doc-wrap section { margin-bottom: 28px; }
+.doc-wrap section { margin-bottom: 32px; }
 
 .doc-wrap h3 {
-  font-size: 17px;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 24px 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin: 28px 0 8px;
 }
 
 .doc-wrap p { margin: 0 0 12px; }
@@ -97,51 +92,47 @@
   width: 100%;
   min-width: 480px;
   border-collapse: collapse;
-  font-size: 14px;
-  background: #fff;
+  font-size: 15px;
 }
 
 .doc-table th,
 .doc-table td {
-  border: 1px solid #e2e8f0;
-  padding: 10px 12px;
+  border-bottom: 1px solid var(--hairline);
+  padding: 10px 12px 10px 0;
   text-align: left;
   vertical-align: top;
 }
 
 .doc-table th {
-  background: #f1f5f9;
-  font-weight: 700;
-  color: #0f172a;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 800;
   white-space: nowrap;
 }
 
 .doc-notice {
-  background: #fff;
-  border-left: 3px solid #94a3b8;
-  padding: 12px 14px;
-  border-radius: 0 8px 8px 0;
-  font-size: 14px;
+  border-left: 4px solid var(--ink);
+  padding: 4px 0 4px 14px;
+  font-size: 15px;
 }
 
 .doc-footer-link {
-  margin-top: 32px;
+  margin-top: 40px;
   padding-top: 20px;
-  border-top: 1px solid #e2e8f0;
-  text-align: center;
+  border-top: 1px solid var(--ink);
 }
 
 .doc-footer-link a {
-  color: #2563eb;
-  font-weight: 600;
-  text-decoration: none;
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.doc-footer-link a:hover { text-decoration: underline; }
+.doc-footer-link a:hover { background: var(--marker); }
 
 @media (max-width: 640px) {
-  .doc-page { padding: 24px 14px 48px; }
-  .doc-wrap { padding: 28px 20px; border-radius: 14px; }
-  .doc-wrap h1 { font-size: 23px; }
+  .doc-page { padding: 24px 16px 64px; }
+  .doc-wrap h1 { font-size: 34px; }
+  .doc-h2 { font-size: 24px; }
   .doc-summary { padding: 18px 16px 4px; }
 }

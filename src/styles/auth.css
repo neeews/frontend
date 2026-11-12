@@ -1,80 +1,54 @@
 /* ── 로그인 · 회원가입 · 비밀번호 찾기 공통 ──
-   색은 사이트 헤더와 같은 네이비(#243044)를 기준으로 하고, 강조색을 따로 늘리지 않는다. */
+   카드 없이 흰 화면 가운데 폼 한 줄기. 입력칸에 커서가 있으면 형광펜 띠를 긋는다. */
 .auth-page {
-  --auth-ink: #0f172a;
-  --auth-text: #334155;
-  --auth-muted: #64748b;
-  --auth-faint: #94a3b8;
-  --auth-line: #e2e8f0;
-  --auth-navy: #243044;
-  --auth-ring: rgba(36, 48, 68, 0.14);
-  --auth-ok: #059669;
-  --auth-danger: #dc2626;
-
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 28px;
-  background: #f1f5f9;
-  padding: 48px 20px;
+  padding: 40px 20px 80px;
 }
 
 .auth-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-}
-
-.auth-logo .logo-mark {
-  width: 32px;
-  height: 32px;
+  width: 100%;
+  max-width: 440px;
 }
 
 /* brand.css 는 좁은 화면에서 워드마크를 숨기지만, 이 화면에는 로고뿐이라 항상 보여준다. */
-.auth-logo .logo-text {
-  display: inline;
-  font-size: 22px;
-}
+.auth-logo .logo-text { display: inline; }
 
 .auth-form-wrap {
   width: 100%;
-  max-width: 420px;
-  background: #fff;
-  border: 1px solid var(--auth-line);
-  border-radius: 16px;
-  padding: 40px 36px 32px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 16px 40px -16px rgba(15, 23, 42, 0.12);
+  max-width: 440px;
+  margin-top: clamp(40px, 10vh, 112px);
 }
 
 .auth-form-wrap h2 {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--auth-ink);
-  letter-spacing: -0.5px;
+  padding-top: 12px;
+  border-top: var(--rule);
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
 }
 
 .auth-subtitle {
-  margin-top: 8px;
-  color: var(--auth-muted);
-  font-size: 14px;
+  margin-top: 12px;
+  color: var(--graphite);
+  font-size: 16px;
   line-height: 1.6;
 }
 
-.auth-form-wrap form { margin-top: 28px; }
+.auth-form-wrap form { margin-top: 36px; }
 
 /* ── 입력 ── */
-.form-group { margin-bottom: 20px; }
+.form-group { margin-bottom: 24px; }
 
 .form-group label,
 .label-row label {
   display: block;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--auth-text);
   margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .label-row {
@@ -84,40 +58,39 @@
 }
 
 .label-link {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--auth-muted);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
   text-decoration: none;
 }
 
-.label-link:hover { color: var(--auth-navy); text-decoration: underline; }
+.label-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .form-group input {
   width: 100%;
-  height: 48px;
+  height: 52px;
   padding: 0 16px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 15px;
-  color: var(--auth-ink);
-  background: #fff;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  border: 1.5px solid var(--field);
+  border-radius: 0;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
   outline: none;
 }
 
-.form-group input:hover:not(:disabled):not(:focus) { border-color: var(--auth-faint); }
+.form-group input:hover:not(:disabled):not(:focus) { border-color: var(--muted); }
 
 .form-group input:focus {
-  border-color: var(--auth-navy);
-  box-shadow: 0 0 0 3px var(--auth-ring);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink), 0 5px 0 var(--marker);
 }
 
 .form-group input:disabled {
-  background: #f8fafc;
-  color: var(--auth-muted);
+  background: var(--tint);
+  color: var(--muted);
 }
 
-.form-group input::placeholder { color: var(--auth-faint); }
+.form-group input::placeholder { color: var(--read); }
 
 /* ── 크롬 자동완성 ──
    자동완성된 입력창은 브라우저가 배경을 파랗게 칠한다. background 로는 못 덮어서
@@ -127,64 +100,62 @@
 .auth-page input:-webkit-autofill:hover,
 .auth-page input:-webkit-autofill:focus,
 .auth-page input:-webkit-autofill:active {
-  -webkit-text-fill-color: #0f172a !important;
+  -webkit-text-fill-color: #000 !important;
   -webkit-box-shadow: inset 0 0 0 1000px #fff !important;
   box-shadow: inset 0 0 0 1000px #fff !important;
-  caret-color: #0f172a;
+  caret-color: #000;
   transition: background-color 9999s ease-in-out 0s;
 }
 
-/* 자동완성 상태에서도 포커스 링은 살려둔다. 안쪽 채움과 바깥 링을 함께 건다. */
+/* 자동완성 상태에서도 포커스 표시는 살려둔다. 안쪽 채움과 아래 형광펜 띠를 함께 건다. */
 .auth-page input:-webkit-autofill:focus {
-  -webkit-box-shadow: inset 0 0 0 1000px #fff, 0 0 0 3px rgba(36, 48, 68, 0.14) !important;
-  box-shadow: inset 0 0 0 1000px #fff, 0 0 0 3px rgba(36, 48, 68, 0.14) !important;
+  -webkit-box-shadow: inset 0 0 0 1000px #fff, 0 5px 0 #ffe500 !important;
+  box-shadow: inset 0 0 0 1000px #fff, 0 5px 0 #ffe500 !important;
 }
 
 /* ── 버튼 ── */
 .btn-submit {
   width: 100%;
-  height: 50px;
-  margin-top: 8px;
-  background: var(--auth-navy);
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: 700;
+  height: 56px;
+  margin-top: 12px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 17px;
+  font-weight: 800;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background 0.12s, color 0.12s;
 }
 
-.btn-submit:hover:not(:disabled) { background: #1a2333; }
+.btn-submit:hover:not(:disabled) {
+  background: var(--marker);
+  color: var(--ink);
+}
 
 .btn-submit:disabled {
-  background: #cbd5e1;
+  border-color: var(--field);
+  background: var(--tint);
+  color: var(--muted);
   cursor: not-allowed;
 }
 
-.auth-page button:focus-visible,
-.auth-page a:focus-visible {
-  outline: 2px solid var(--auth-navy);
-  outline-offset: 2px;
-}
-
 .auth-switch {
-  margin-top: 28px;
+  margin-top: 32px;
   padding-top: 20px;
-  border-top: 1px solid #f1f5f9;
-  text-align: center;
-  font-size: 14px;
-  color: var(--auth-muted);
+  border-top: 1px solid var(--hairline);
+  font-size: 15px;
+  color: var(--graphite);
 }
 
 .auth-switch a {
-  margin-left: 4px;
-  color: var(--auth-navy);
-  font-weight: 700;
-  text-decoration: none;
+  margin-left: 8px;
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.auth-switch a:hover { text-decoration: underline; }
+.auth-switch a:hover { background: var(--marker); }
 
 /* ── 이메일 인증 ── */
 .email-verify-row,
@@ -198,48 +169,46 @@
 .btn-send-code,
 .btn-confirm-code {
   flex-shrink: 0;
-  height: 48px;
-  padding: 0 16px;
-  border-radius: 10px;
-  font-size: 14px;
+  height: 52px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition: background 0.12s, color 0.12s;
 }
 
 /* 발송은 보조 동작이라 테두리 버튼으로 두고, 채운 버튼은 가입·확인에만 쓴다. */
 .btn-send-code {
-  background: #fff;
-  border: 1px solid #cbd5e1;
-  color: var(--auth-navy);
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.btn-send-code:hover:not(:disabled) {
-  border-color: var(--auth-navy);
-  background: #f8fafc;
-}
+.btn-send-code:hover:not(:disabled) { background: var(--tint); }
 
 .btn-confirm-code {
-  background: var(--auth-navy);
-  border: 1px solid var(--auth-navy);
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.btn-confirm-code:hover:not(:disabled) { background: #1a2333; }
+.btn-confirm-code:hover:not(:disabled) {
+  background: var(--marker);
+  color: var(--ink);
+}
 
 .btn-send-code:disabled,
 .btn-confirm-code:disabled {
-  background: #f8fafc;
-  border-color: var(--auth-line);
-  color: var(--auth-faint);
+  border-color: var(--field);
+  background: var(--tint);
+  color: var(--muted);
   cursor: not-allowed;
 }
 
 .verify-sent-msg {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--auth-muted);
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--graphite);
 }
 
 .verify-code-row { margin-top: 8px; }
@@ -252,14 +221,16 @@
 }
 
 .form-group .code-input {
-  padding-right: 60px;
-  font-size: 16px;
+  padding-right: 64px;
+  font-size: 18px;
+  font-weight: 700;
   letter-spacing: 4px;
   font-variant-numeric: tabular-nums;
 }
 
 .form-group .code-input::placeholder {
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 400;
   letter-spacing: 0;
 }
 
@@ -268,108 +239,104 @@
   right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--auth-danger);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--danger);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 
-.verify-timer.expired { color: var(--auth-faint); }
+.verify-timer.expired { color: var(--muted); }
 
 .verify-success {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--auth-ok);
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ok);
 }
 
 /* ── 비밀번호 보기 ── */
 .password-wrap { position: relative; }
 
-.form-group .password-wrap input { padding-right: 48px; }
+.form-group .password-wrap input { padding-right: 52px; }
 
 .btn-eye {
   position: absolute;
-  right: 10px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
-  padding: 4px;
+  padding: 6px;
   background: none;
   border: none;
-  border-radius: 6px;
-  color: var(--auth-faint);
+  color: var(--muted);
   cursor: pointer;
-  transition: color 0.15s;
 }
 
-.btn-eye:hover { color: var(--auth-text); }
+.btn-eye:hover { color: var(--ink); }
 
 /* ── 비밀번호 조건 ── */
 .pw-rules {
   list-style: none;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
+  gap: 6px 18px;
 }
 
 .pw-rules li {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  color: var(--auth-faint);
-  transition: color 0.2s;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .pw-rules li::before {
   content: '';
   width: 12px;
   height: 12px;
-  border-radius: 50%;
   border: 1.5px solid currentColor;
-  box-sizing: border-box;
 }
 
-.pw-rules li.met { color: var(--auth-ok); }
+.pw-rules li.met { color: var(--ok); }
 
 .pw-rules li.met::before {
   border: none;
-  background: currentColor url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2 5 8l4-4.2' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+  background: currentColor url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2 5 8l4-4.2' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") center / 12px no-repeat;
 }
 
 /* ── 오류 ── */
 .auth-error {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--auth-danger);
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--danger);
 }
 
 .auth-alert {
   margin: 4px 0 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: #fef2f2;
-  font-size: 13px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--danger);
+  background: #fdf0ef;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.5;
-  color: #b91c1c;
+  color: var(--danger);
 }
 
 /* ── 약관 동의 ── */
 .consent {
   min-width: 0;
-  margin: 8px 0 20px;
+  margin: 8px 0 24px;
   padding: 0;
-  border: 1px solid var(--auth-line);
-  border-radius: 12px;
-  overflow: hidden;
+  border: 2px solid var(--ink);
 }
 
 .consent legend {
@@ -390,12 +357,10 @@
 }
 
 .consent-all {
-  padding: 14px 16px;
-  background: #f8fafc;
-  border-bottom: 1px solid var(--auth-line);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--auth-ink);
+  padding: 16px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 16px;
+  font-weight: 800;
 }
 
 .consent-list {
@@ -409,26 +374,25 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 6px 0;
-  font-size: 14px;
-  color: var(--auth-text);
+  padding: 7px 0;
+  font-size: 15px;
 }
 
 .consent-row em {
   margin-left: 4px;
   font-style: normal;
-  color: var(--auth-faint);
+  color: var(--muted);
 }
 
 .consent-view {
   flex-shrink: 0;
-  font-size: 13px;
-  color: var(--auth-muted);
+  font-size: 14px;
+  color: var(--graphite);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.consent-view:hover { color: var(--auth-navy); }
+.consent-view:hover { color: var(--ink); }
 
 .consent input[type='checkbox'] {
   appearance: none;
@@ -436,29 +400,22 @@
   width: 20px;
   height: 20px;
   margin: 0;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 6px;
-  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
   cursor: pointer;
-  transition: background-color 0.12s, border-color 0.12s;
 }
 
-.consent input[type='checkbox']:hover { border-color: var(--auth-faint); }
+.consent input[type='checkbox']:hover { background-color: var(--tint); }
 
 .consent input[type='checkbox']:checked {
-  border-color: var(--auth-navy);
-  background: var(--auth-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.2 8.6 13l5.9-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat;
-}
-
-.consent input[type='checkbox']:focus-visible {
-  outline: 2px solid var(--auth-navy);
-  outline-offset: 2px;
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.2 8.6 13l5.9-6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E") center / 20px no-repeat;
 }
 
 .consent-detail {
-  border-top: 1px solid var(--auth-line);
-  font-size: 13px;
-  color: var(--auth-muted);
+  border-top: 1px solid var(--hairline);
+  font-size: 14px;
+  color: var(--graphite);
 }
 
 .consent-detail summary {
@@ -466,6 +423,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
+  font-weight: 600;
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -475,22 +433,19 @@
 
 .consent-detail summary::after {
   content: '';
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
   transform: translateY(-2px) rotate(45deg);
   transition: transform 0.15s;
 }
 
 .consent-detail[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 
-.consent-detail summary:hover { color: var(--auth-navy); }
+.consent-detail summary:hover { color: var(--ink); }
 
-.consent-detail summary:focus-visible {
-  outline: 2px solid var(--auth-navy);
-  outline-offset: -2px;
-}
+.consent-detail summary:focus-visible { outline-offset: -2px; }
 
 .consent-items {
   list-style: none;
@@ -500,44 +455,25 @@
 
 .consent-items li {
   padding: 10px 0;
-  border-top: 1px dashed var(--auth-line);
+  border-top: 1px solid var(--hairline);
   line-height: 1.55;
 }
 
 .consent-items strong {
   display: block;
-  font-weight: 600;
-  color: var(--auth-text);
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .consent-refusal {
   padding: 10px 16px 14px;
   line-height: 1.6;
-  color: var(--auth-faint);
-  font-size: 12px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .auth-page *,
-  .auth-page *::before,
-  .auth-page *::after {
-    transition: none !important;
-  }
-}
-
-/* 휴대폰에서는 카드 테두리를 걷고 화면 전체를 폼으로 쓴다. */
 @media (max-width: 480px) {
-  .auth-page {
-    justify-content: flex-start;
-    gap: 20px;
-    padding: 32px 16px;
-    background: #fff;
-  }
-
-  .auth-form-wrap {
-    padding: 0 4px;
-    border: none;
-    box-shadow: none;
-  }
-
+  .auth-page { padding: 24px 16px 56px; }
+  .auth-form-wrap { margin-top: 36px; }
+  .auth-form-wrap h2 { font-size: 36px; }
 }
