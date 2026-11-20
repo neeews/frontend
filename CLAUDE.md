@@ -43,4 +43,4 @@ No test framework is configured.
 ## Response
 
 - 반드시 모든 응답을 한국어로 작성하세요.
-- 절대 push를 하지 않는다
+- push는 사용자에게 허락을 받은 뒤에만 한다. 커밋을 마쳤더라도 push 전에 무엇을(브랜치, 커밋) 어디로(원격) 올릴지 알리고 허락을 받는다.
