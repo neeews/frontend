@@ -204,6 +204,7 @@ src/
 | `lastVisitPingDate` | localStorage | 오늘 방문 핑을 보냈는지 |
 | `neeews.admin.collect.lastRuns` | localStorage | 관리자 수집 관리 작업별 마지막 실행 결과 |
 | `categoryPage:{이름}` | sessionStorage | 카테고리 목록·스크롤 위치 (뒤로 가기 복원용) |
+| `scrollPositions` | sessionStorage | 화면별(방문 기록 키별) 스크롤 위치, 최근 50개 (뒤로 가기 복원용) |
 
 ## 배포
 
