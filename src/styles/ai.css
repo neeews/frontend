@@ -1092,7 +1092,7 @@ a.ai-chip:hover {
 }
 
 /* 헤더가 2줄(로고 줄 + 메뉴 줄)이 되는 폭에서는 따라오는 왼쪽 열이 헤더 밑에 가리지 않게 더 내린다 */
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .ai-side { top: 128px; }
 }
 

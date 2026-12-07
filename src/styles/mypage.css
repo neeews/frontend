@@ -49,7 +49,7 @@
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1120px) {
+@media (min-width: 1024px) and (max-width: 1200px) {
   .mypage-toc { top: 121px; } /* 헤더가 두 줄(≈97px)이 되는 폭 */
 }
 

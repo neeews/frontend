@@ -48,7 +48,7 @@ html {
   scroll-padding-top: 86px;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   html { scroll-padding-top: 112px; } /* 헤더가 두 줄이 되는 폭 (layout.css) */
 }
 

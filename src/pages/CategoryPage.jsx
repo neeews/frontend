@@ -213,10 +213,7 @@ function CategoryList({ name, desk }) {
       {isAi ? (
         <SiteHeader desk="ai" activeSection="news" />
       ) : (
-        <SiteHeader
-          activeCategory={name}
-          onSelectCategory={cat => navigate(cat === '전체' ? '/' : `/category/${encodeURIComponent(cat)}`)}
-        />
+        <SiteHeader activeCategory={name} />
       )}
 
       <main className="cat-main">

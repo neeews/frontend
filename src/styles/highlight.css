@@ -1,0 +1,109 @@
+/* ── 오늘의 기사 · 요즘 중요한 기사 ── */
+.highlight {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 22px 0;
+}
+
+.highlight + .highlight { border-top: 1px solid var(--hairline); }
+
+.highlight-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.highlight-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.highlight-summary {
+  max-width: 44em;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--graphite);
+}
+
+.highlight-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.highlight-sources {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* 제목 링크가 항목 전체를 덮으므로 펼치는 부분은 그 위에 올린다 */
+.highlight-more {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  max-width: 44em;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.highlight-more summary {
+  width: fit-content;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.highlight-more[open] {
+  align-self: stretch;
+  padding-left: 14px;
+  border-left: 3px solid var(--marker);
+}
+
+.highlight-more p { margin-top: 8px; }
+
+.highlight-more .highlight-ai-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 1위 */
+.highlight--lead {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 28px;
+  padding: 0 0 32px;
+}
+
+.highlight--lead .highlight-body { gap: 16px; }
+
+.highlight--lead .highlight-title {
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.highlight--lead .highlight-summary { font-size: 17px; }
+
+@media (max-width: 720px) {
+  .highlight--lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .highlight { grid-template-columns: 32px minmax(0, 1fr); }
+  .highlight--lead { grid-template-columns: minmax(0, 1fr); }
+  .highlight-title { font-size: 18px; }
+  .highlight-summary { font-size: 15px; }
+  .highlight--lead .highlight-title { font-size: 28px; }
+  .highlight--lead .highlight-summary { font-size: 16px; }
+}

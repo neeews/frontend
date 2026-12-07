@@ -107,7 +107,6 @@ export default function ArticleDetailPage() {
     : (
       <SiteHeader
         activeCategory={article?.category}
-        onSelectCategory={cat => navigate(cat === '전체' ? '/' : `/category/${encodeURIComponent(cat)}`)}
       />
     )
 

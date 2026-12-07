@@ -16,8 +16,3 @@ export function formatMMSS(s) {
   const sec = String(s % 60).padStart(2, '0')
   return `${m}:${sec}`
 }
-
-export function formatToday(date = new Date()) {
-  const week = ['일', '월', '화', '수', '목', '금', '토']
-  return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일 (${week[date.getDay()]})`
-}

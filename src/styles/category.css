@@ -21,7 +21,7 @@
 
 .cat-side {
   position: sticky;
-  top: 96px; /* 헤더 70px + 여백. 헤더가 두 줄이 되는 1120px 이하는 아래 미디어 쿼리 */
+  top: 96px; /* 헤더 70px + 여백. 헤더가 두 줄이 되는 1200px 이하는 아래 미디어 쿼리 */
 }
 
 .cat-page-title {
@@ -104,6 +104,9 @@
   margin-top: 52px;
   border-top: var(--rule);
 }
+
+/* 왼쪽에 뒤로 가기 버튼이 없는 화면 */
+.cat-content--no-back { margin-top: 16px; }
 
 .cat-content > .state-msg:first-child { padding-top: 32px; }
 
@@ -196,7 +199,7 @@
 
 /* ── Responsive ── */
 /* 헤더가 두 줄(약 97px)이 되는 폭. AI 하위 화면(.ai-side)과 같은 값 */
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .cat-side { top: 128px; }
 }
 

@@ -161,93 +161,6 @@
   align-self: start;
 }
 
-/* ── 1위 ── */
-.hot-featured {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 28px;
-  padding-bottom: 36px;
-}
-
-.hot-featured-body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.hot-featured-title {
-  font-size: clamp(30px, 3.4vw, 46px);
-  font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
-}
-
-.hot-featured-summary {
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--graphite);
-  max-width: 40em;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.hot-featured .article-byline { font-size: 14px; }
-.hot-featured .cat-label { font-size: 14px; }
-
-/* ── 2~3위 ── */
-.hot-sub-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--ink);
-}
-
-.hot-sub {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 24px 28px 28px 0;
-}
-
-.hot-sub + .hot-sub {
-  padding: 24px 0 28px 28px;
-  border-left: 1px solid var(--hairline);
-}
-
-.hot-sub-title {
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: -0.025em;
-}
-
-/* ── 4~6위 ── */
-.hot-list { border-top: 1px solid var(--ink); }
-
-.hot-list-item {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  align-items: baseline;
-  gap: 8px;
-  padding: 18px 0;
-}
-
-.hot-list-item + .hot-list-item { border-top: 1px solid var(--hairline); }
-
-.hot-list-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.hot-list-title {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: -0.015em;
-}
-
 /* ── 최신 뉴스 ── */
 .side-list {
   display: flex;
@@ -274,75 +187,6 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-/* ── 이번 주 꼭 알아야 할 일 ──
-   번호를 위에서 아래로 읽도록 왼쪽 열을 먼저 채운다 (1~5 | 6~10). */
-.weekly-section { margin-top: 80px; }
-
-.weekly-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(var(--weekly-rows, 5), auto);
-  grid-auto-flow: column;
-}
-
-.weekly-item {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  align-items: baseline;
-  gap: 8px;
-  padding: 20px 0;
-  border-top: 1px solid var(--hairline);
-}
-
-.weekly-item--col1 { padding-right: 28px; }
-
-.weekly-item--col2 {
-  padding-left: 28px;
-  border-left: 1px solid var(--hairline);
-}
-
-.weekly-item.is-col-top {
-  padding-top: 0;
-  border-top: none;
-}
-
-.weekly-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.weekly-summary {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.55;
-  letter-spacing: -0.02em;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.weekly-meta {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.weekly-sources {
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.weekly-dates {
-  color: var(--muted);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 /* ── 분야별 주요 기사 ── */
@@ -470,9 +314,6 @@
 
 .desk-crosslink:focus-visible { outline-offset: 4px; }
 
-/* 오른쪽 아래 '오늘의 뉴스' 버튼이 맨 아래 푸터 링크를 가리지 않게 자리를 비워 둔다 */
-.main-page .site-footer .footer-inner { padding-bottom: 104px; }
-
 /* ── Responsive ── */
 @media (max-width: 1024px) {
   .content-layout {
@@ -485,34 +326,8 @@
 }
 
 @media (max-width: 720px) {
-  .hot-featured {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
   .rank-num--top { justify-self: start; }
-  .hot-sub-row { grid-template-columns: minmax(0, 1fr); }
-  .hot-sub,
-  .hot-sub + .hot-sub {
-    padding: 22px 0 24px;
-    border-left: none;
-  }
-  .hot-sub + .hot-sub { border-top: 1px solid var(--hairline); }
   .cat-blocks { grid-template-columns: minmax(0, 1fr); }
-  .weekly-list {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-auto-flow: row;
-  }
-  .weekly-item--col1,
-  .weekly-item--col2 {
-    padding-left: 0;
-    padding-right: 0;
-    border-left: none;
-  }
-  .weekly-item.is-col-top:not(:first-child) {
-    padding-top: 20px;
-    border-top: 1px solid var(--hairline);
-  }
 }
 
 @media (max-width: 480px) {
@@ -520,11 +335,7 @@
   .main-content { padding-top: 28px; }
   .ticker-inner { gap: 12px; }
   .ticker-content { font-size: 14px; }
-  .hot-featured-title { font-size: 28px; }
-  .hot-featured-summary { font-size: 16px; }
-  .weekly-section,
   .cat-blocks { margin-top: 64px; }
-  .weekly-summary { font-size: 17px; }
   .cat-block-title { font-size: 28px; }
   .desk-crosslink-text { font-size: 15px; }
 }

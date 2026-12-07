@@ -8,6 +8,16 @@ export const AI_CATEGORY = 'AI/개발'
 // 뉴스 데스크 카테고리 (헤더 순서). '전체'는 AI/개발을 뺀 전체다.
 export const NEWS_CATEGORIES = ['전체', '정치', '경제', '사회', '연예/문화', '스포츠', '세계', 'IT/과학']
 
+export const categoryPath = category => `/category/${encodeURIComponent(category)}`
+
+// 헤더 메뉴: 오늘(첫 화면) · 요즘(최근 7일) · 주제별 전체 기사
+export const NEWS_MENU = [
+  { key: '오늘', label: '오늘', to: '/' },
+  { key: '요즘', label: '요즘', to: '/recent' },
+  ...NEWS_CATEGORIES.filter(c => c !== '전체').map(c => ({ key: c, label: c, to: categoryPath(c) })),
+  { key: '전체', label: '전체 기사', to: categoryPath('전체') },
+]
+
 // AI 데스크 하위 메뉴
 export const AI_SECTIONS = [
   { key: 'home', label: '전체', to: '/ai' },

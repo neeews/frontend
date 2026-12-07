@@ -4,6 +4,7 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import SignupPage from './pages/SignupPage'
 import MainPage from './pages/MainPage'
 import ArticleDetailPage from './pages/ArticleDetailPage'
+import RecentPage from './pages/RecentPage'
 import CategoryPage from './pages/CategoryPage'
 import SearchPage from './pages/SearchPage'
 import MyPage from './pages/MyPage'
@@ -28,6 +29,7 @@ function App() {
       <Routes>
         {/* 뉴스 데스크 */}
         <Route path="/" element={<MainPage />} />
+        <Route path="/recent" element={<RecentPage />} />
         <Route path="/category/:name" element={<CategoryPage />} />
 
         {/* AI 데스크 */}
